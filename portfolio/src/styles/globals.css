@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* Defining your portfolio brand colors */
-  --color-brand-red: #FF0000;
-  --color-pure-black: #000000;
+  /* Exact color matching from video */
+  --color-brand-red: #FF0000;  
+  --color-dark-red: #2a0000;         /* Vibrant Red Liquid/Text */
+  --color-deep-glow: #8B0000;          /* The darker, peripheral glow color */
+  --color-pure-black: #000000;         /* Background */
+  --color-glass-bg: rgba(255, 255, 255, 0.04); /* Subtle white tint on glass */
+  --color-glass-border: rgba(255, 255, 255, 0.15);
   
-  /* Custom animation timings for that cinematic feel */
-  --animate-spring-gentle: spring(1 100 10 0);
+  /* Precision Bezier for the "Liquid" and "Pop" physics */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
 }
 
 @layer base {
   :root {
     background-color: #000000;
     color-scheme: dark;
+    body { @apply bg-black overflow-hidden; }
   }
-  
+
   body {
     @apply antialiased overflow-x-hidden;
     margin: 0;
@@ -29,4 +35,11 @@
   .glass-card {
     @apply bg-white/5 border border-white/20 backdrop-blur-[50px];
   }
+  .mask-top { clip-path: ellipse(50% 100% at 50% 0%); }
+  .mask-bottom { clip-path: ellipse(50% 100% at 50% 100%); }
+  .glass-premium {
+    @apply bg-white/[0.03] border border-white/20 backdrop-blur-[40px];
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
 }
