@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  /* Defining your portfolio brand colors */
+  --color-brand-red: #FF0000;
+  --color-pure-black: #000000;
+  
+  /* Custom animation timings for that cinematic feel */
+  --animate-spring-gentle: spring(1 100 10 0);
+}
+
+@layer base {
+  :root {
+    background-color: #000000;
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply antialiased overflow-x-hidden;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .blur-ultra {
+    filter: blur(120px);
+  }
+  
+  .glass-card {
+    @apply bg-white/5 border border-white/20 backdrop-blur-[50px];
+  }
+}
